@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="Robô Azul Claro Edição.png"> <!-- ícone da aba do navegador -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de HTML | DevAcademy</title>
+
+    <!-- CSS que você JÁ TEM na home: navbar, hero, cards, footer -->
+    <!-- >>> 1º ARQUIVO CSS: home.css
+         Eu estou ligando 3 arquivos CSS nesta página e a ORDEM importa: se dois arquivos mexerem
+         na mesma coisa, o que vem por último ganha.
+         O home.css é o que eu já tinha na home (navbar, hero, cards, footer). -->
+    <link rel="stylesheet" href="home.css">
+    <!-- CSS novo com as peças comuns do curso: botões, etiqueta, migalhas -->
+    <!-- >>> 2º ARQUIVO CSS: base-curso.css
+         Peças que várias páginas do curso usam: o botão azul (.btn-curso), a etiqueta (.etiqueta)... -->
+    <link rel="stylesheet" href="base-curso.css">
+    <!-- CSS só desta página (apresentação do curso) -->
+    <!-- >>> 3º ARQUIVO CSS: pagina-curso.css
+         Só o que é desta página: janelinha de código, quadradinhos de ícone, círculo dos passos,
+         lista dos 6 módulos e caixa final. -->
+    <link rel="stylesheet" href="pagina-curso.css">
+    <!-- Ícones Font Awesome (os mesmos da sua home) -->
+    <!-- >>> ÍCONES (Font Awesome)
+         Biblioteca de ícones que vem da internet. As tags <i class="fa-..."></i> da página usam
+         isso pra mostrar as setas, o HTML5, o CSS3 e o JS. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- >>> FIM DO HEAD
+     Daqui pra baixo começa o que realmente aparece na tela. -->
+</head>
+<!-- >>> BODY (corpo da página)
+     Tudo o que o visitante vê está entre esta linha e o fechamento do body, lá no final.
+     O fundo escuro e a cor do texto vêm da regra "body" do home.css. -->
+<body>
+
+
+    <!-- >>> NAVBAR (barra fixa do topo)
+         header é a tag que quer dizer "cabeçalho". A class="navbar" liga ela ao CSS do home.css:
+         flex (logo na esquerda e menu na direita), position: fixed (fica grudada no topo mesmo
+         quando eu rolo a página) e z-index (fica por cima de tudo). -->
+    <header class="navbar">
+        <!-- >>> LOGO CONTAINER (caixa da esquerda da navbar)
+             Segura o robozinho e o nome do site lado a lado (display: flex e gap: 10px no CSS).
+             Dentro dela ficam duas coisas, nesta ordem: 1) a imagem do robô e 2) o texto "DevAcademy". -->
+        <a class="logo-container" href="../home/home.html" aria-label="DevAcademy — início"> <!-- caixa da esquerda que segura o devacademy (não consigo mais colocar nome vai assim mesmo)-->
+            <img src="Robô Azul Claro Edição.png" alt="DevAcademy Mascot" class="logo-img">
+            <!-- >>> TEXTO DA LOGO
+                 O nome do site. O span de dentro faz só a palavra "Academy" ficar azul
+                 (regra ".logo-text span" do home.css). -->
+            <span class="logo-text">Dev<span>Academy</span></span>
+        </a>
+
+        <!-- >>> MENU DA DIREITA
+             nav é a tag de "navegação". É a caixa que segura os 3 links lado a lado, com 20px entre eles. -->
+        <nav class="nav-links">
+            <!-- >>> LINK "Início"
+                 O href diz pra onde o link leva. O "../" significa "saia da pasta onde eu estou e vá
+                 pra pasta ao lado". Então ele sai de Curso-HTML e entra na pasta Home, na home.html.
+                 (Se a minha home estiver em outro lugar, é só trocar esse caminho.) -->
+            <a href="../home/home.html">Início</a>
+            <!-- >>> LINK "Cursos" (o ativo)
+                 O "#cursos" faz o navegador rolar até o elemento que tem id="cursos" na home.
+                 A class="active" deixa este link azul, pra mostrar que eu estou na parte de cursos. -->
+            <a href="../home/home.html#cursos" class="active">Cursos</a>
+            <!-- >>> LINK "Perfil"
+                 Leva pra página de perfil, na pasta Home. -->
+            <a href="../home/profile.html">Perfil</a>
+        </nav>
+    </header>
+
+
+    <!-- =================================================================
+         CONTAINER: .hero-section  (a área grande do topo; vem do home.css)
+         Dentro dela ficam 2 caixas lado a lado:
+           - .hero-content  -> texto e botões (esquerda)
+           - .hero-codigo   -> janelinha de código (direita)
+         ================================================================= -->
+    <!-- >>> HERO SECTION (a área grande do topo)
+         section é uma "seção" da página. O id="home" é o endereço dela (se alguém usar #home).
+         A class="hero-section" vem do home.css: ela divide o topo em 2 colunas lado a lado.
+         Coluna da esquerda: texto e botões. Coluna da direita: a janelinha de código. -->
+    <section id="home" class="hero-section">
+
+        <!-- CONTAINER: .hero-content  (texto da esquerda) -->
+        <!-- >>> COLUNA DA ESQUERDA (hero-content)
+             Segura a etiqueta, o título, o texto e os botões, um embaixo do outro. -->
+        <div class="hero-content">
+            <!-- >>> ETIQUETA
+             A classe .etiqueta está no base-curso.css. -->
+            <span class="etiqueta">Trilha Desenvolvimento Web</span>
+
+            <!-- >>> TÍTULO PRINCIPAL (h1)
+                 É o título mais importante da página e só deve existir um por página.
+                 O span faz só a palavra "HTML" ficar azul (regra ".hero-content h1 span" do home.css). -->
+            <h1>Curso de <span>HTML</span></h1>
+
+            <!-- >>> TEXTO DE APRESENTAÇÃO (p = parágrafo)
+                 Texto cinza embaixo do título, explicando o curso em uma frase. -->
+            <p>Aprenda a criar a estrutura de qualquer site, do zero até o avançado básico.
+               São 6 módulos em PDF, com exemplos de código e exercícios para praticar.</p>
+
+            <!-- CONTAINER: .hero-actions  (os dois botões lado a lado) -->
+            <!-- >>> CAIXA DOS BOTÕES
+                 Segura os 2 botões lado a lado, com 15px de espaço entre eles (display: flex e gap no home.css). -->
+            <div class="hero-actions">
+                <!-- BOTÃO AZUL: leva à lista de módulos nesta página -->
+                <!-- >>> BOTÃO AZUL "Ver os módulos"
+                     É um link (a) que parece um botão por causa da class="btn-curso" (base-curso.css).
+                     O href="#os-modulos" rola até a lista de módulos desta página.
+                     Dentro dele tem o texto e um ícone de seta (a tag i com a classe fa-arrow-right). -->
+                <a href="#os-modulos" class="btn-curso">
+                    Ver os módulos <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#quiz" class="btn-secondary">Ir para o Quiz</a>
+                <a href="#editor-codigo" class="btn-secondary">Abrir editor</a>
+            </div>
+        </div>
+
+        <!-- CONTAINER: .hero-codigo  (coluna da direita) -->
+        <!-- >>> COLUNA DA DIREITA (hero-codigo)
+             Segura a janelinha de código. No CSS (pagina-curso.css) ela tem largura máxima de 460px. -->
+        <div class="hero-codigo">
+
+            <!-- CONTAINER: .mini-codigo  (a janelinha de código) -->
+            <!-- >>> JANELINHA DE CÓDIGO (mini-codigo)
+                 Caixa preta com cantos arredondados que imita a janela de um editor de código.
+                 Tem 2 partes: a barra de cima e o corpo com o código. -->
+            <div class="mini-codigo">
+
+                <!-- CONTAINER: .mini-codigo-barra  (faixa de cima: 3 bolinhas + nome do arquivo) -->
+                <!-- >>> BARRA DE CIMA DA JANELINHA
+                     Faixa cinza com as 3 bolinhas coloridas e o nome do arquivo. -->
+                <div class="mini-codigo-barra">
+                    <!-- >>> AS 3 BOLINHAS
+                         Cada span é um círculo de 12px (border-radius: 50%). As cores vêm das classes
+                         .vermelha, .amarela e .verde. É só enfeite, igual aos botões de uma janela de programa. -->
+                    <span class="bolinha vermelha"></span>
+                    <span class="bolinha amarela"></span>
+                    <span class="bolinha verde"></span>
+                    <!-- >>> NOME DO ARQUIVO
+                         Texto cinza no canto direito da barra (margin-left: auto empurra ele pra direita).
+                         Eu posso trocar por qualquer nome, tipo "pagina.html". -->
+                    <span class="mini-codigo-nome">index.html</span>
+                </div>
+
+                <!-- CONTAINER: .mini-codigo-corpo  (o código colorido)
+                     Cada <span class="c-..."> só serve para pintar um pedaço do texto.
+                     Os símbolos &lt; e &gt; aparecem na tela como < e >. -->
+                <!-- >>> CORPO DA JANELINHA (o código colorido)
+                     A tag pre mantém as quebras de linha e os espaços do jeito que eu escrevi.
+                     Cada span com class="c-..." só serve pra pintar um pedaço do texto:
+                     c-tag (vermelho), c-atributo (azul), c-valor (azul claro), c-texto (branco) e c-comentario (cinza).
+                     O &lt; e o &gt; aparecem na tela como os símbolos de menor e maior. Eu uso eles pra
+                     o navegador NÃO achar que aquilo é uma tag de verdade. -->
+                <pre class="mini-codigo-corpo"><span class="c-comentario">&lt;!-- Meu primeiro HTML --&gt;</span>
+        <span class="c-tag">&lt;h1&gt;</span><span class="c-texto">Olá, mundo!</span><span class="c-tag">&lt;/h1&gt;</span>
+
+        <span class="c-tag">&lt;p</span> <span class="c-atributo">class</span>=<span class="c-valor">"destaque"</span><span class="c-tag">&gt;</span>
+       <span class="c-texto">Esta é a minha primeira página.</span>
+       <span class="c-tag">&lt;/p&gt;</span>
+
+       <span class="c-tag">&lt;a</span> <span class="c-atributo">href</span>=<span class="c-valor">"sobre.html"</span><span class="c-tag">&gt;</span><span class="c-texto">Sobre mim</span><span class="c-tag">&lt;/a&gt;</span></pre>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =================================================================
+         CONTAINER: .resumo-modulos  (seção "Os 6 módulos")
+         Cada item rola até o PDF do módulo correspondente nesta página.
+         ================================================================= -->
+    <!-- >>> SEÇÃO "Os 6 módulos"
+         class do pagina-curso.css. Tem o título, o subtítulo e a lista com os 6 módulos. -->
+    <section id="os-modulos" class="resumo-modulos">
+        <!-- >>> TÍTULO DA SEÇÃO -->
+        <h2 class="section-title">Os 6 módulos</h2>
+        <!-- >>> SUBTÍTULO DA SEÇÃO -->
+        <p class="section-subtitle">Do iniciante ao avançado básico</p>
+
+        <!-- Seletor horizontal: escolha um módulo para abrir seu PDF abaixo. -->
+        <div class="resumo-lista">
+            <button class="resumo-item" type="button" data-module-select="1" aria-pressed="true">
+                <span class="resumo-numero">1</span>
+                <div>
+                    <h3>Fundamentos do HTML</h3>
+                    <p>Tags, atributos, listas, links e imagens</p>
+                    <span class="module-progress-status" data-module-progress-status="1">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="2" aria-pressed="false">
+                <span class="resumo-numero">2</span>
+                <div>
+                    <h3>Estrutura e Semântica</h3>
+                    <p>header, nav, main, section e footer</p>
+                    <span class="module-progress-status" data-module-progress-status="2">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="3" aria-pressed="false">
+                <span class="resumo-numero">3</span>
+                <div>
+                    <h3>Tabelas e Formulários</h3>
+                    <p>Tabelas, campos e validação</p>
+                    <span class="module-progress-status" data-module-progress-status="3">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="4" aria-pressed="false">
+                <span class="resumo-numero">4</span>
+                <div>
+                    <h3>Mídia e CSS Essencial</h3>
+                    <p>Imagens, vídeo, seletores e Flexbox</p>
+                    <span class="module-progress-status" data-module-progress-status="4">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="5" aria-pressed="false">
+                <span class="resumo-numero">5</span>
+                <div>
+                    <h3>Responsividade, Acessibilidade e SEO</h3>
+                    <p>Media queries e meta tags</p>
+                    <span class="module-progress-status" data-module-progress-status="5">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="6" aria-pressed="false">
+                <span class="resumo-numero">6</span>
+                <div>
+                    <h3>Avançado e Publicação</h3>
+                    <p>JavaScript básico e como publicar</p>
+                    <span class="module-progress-status" data-module-progress-status="6">PDF não aberto</span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <section class="modulo-material">
+        <div class="pdf-toolbar">
+            <h2 class="section-title" id="pdf-title">Módulo 1 · Fundamentos do HTML</h2>
+            <div class="pdf-controls">
+                <button class="btn-secondary btn-secundario-curso" id="pdf-previous" type="button" disabled>Anterior</button>
+                <a class="btn-curso" id="pdf-download" href="modulo-1.pdf" download>Baixar PDF</a>
+                <button class="btn-secondary btn-secundario-curso" id="pdf-next" type="button">Próximo</button>
+            </div>
+        </div>
+        <section class="course-progress" aria-labelledby="course-progress-title">
+            <h3 id="course-progress-title">Seu progresso no curso</h3>
+            <p id="course-progress-summary" role="status" aria-live="polite">Carregando progresso...</p>
+            <progress id="course-progress-bar" max="8" value="0" aria-label="Progresso geral do curso"></progress>
+            <div class="course-progress-details">
+                <span>Quiz: <strong id="quiz-progress-status">Não iniciado</strong></span>
+                <span>Editor: <strong id="editor-progress-status">Não iniciado</strong></span>
+            </div>
+            <p id="course-progress-error" class="course-progress-error" role="alert" hidden></p>
+        </section>
+        <iframe class="pdf-iframe" id="module-pdf" src="modulo-1.pdf#view=Fit" title="Módulo 1: Fundamentos do HTML"></iframe>
+    </section>
+
+    <section id="quiz" class="curso-ferramenta">
+        <h2 class="section-title">Quiz de HTML</h2>
+        <p class="section-subtitle">Responda às questões para praticar o conteúdo dos módulos.</p>
+        <iframe class="ferramenta-iframe"
+            src="../Quiz/quiz.teste.html?track=web&amp;module=html&amp;step=quiz&amp;embed=1"
+            title="Quiz do módulo de HTML" loading="lazy"></iframe>
+    </section>
+
+    <section id="editor-codigo" class="curso-ferramenta">
+        <h2 class="section-title">Editor de códigos</h2>
+        <p class="section-subtitle">Pratique HTML no editor interativo e teste seu código.</p>
+        <iframe class="ferramenta-iframe"
+            src="../Quiz/quiz.teste.html?track=web&amp;module=html&amp;step=code&amp;embed=1"
+            title="Editor de código HTML" loading="lazy"></iframe>
+    </section>
+
+
+    <!-- CONTAINER: .footer  (rodapé, igual ao da home) -->
+    <!-- >>> RODAPÉ
+         footer é a tag de rodapé. A class="footer" é do home.css (texto cinza, pequeno e centralizado).
+         O &copy; mostra o símbolo ©. -->
+    <footer class="footer">
+        <p>&copy; DevAcademy. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../home/auth.js" defer></script>
+    <script src="curso-html.js" defer></script>
+<!-- >>> FIM DO BODY E DO ARQUIVO -->
+</body>
+</html>

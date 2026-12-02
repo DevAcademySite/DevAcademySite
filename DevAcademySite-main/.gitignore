@@ -1,0 +1,8 @@
+
+dados/
+**/[Bb]ackup/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example

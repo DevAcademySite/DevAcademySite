@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Academy — Quiz</title>
+  <link rel="stylesheet" href="quiz.teste.css">
+  <script src="../home/auth.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="../home/home.html">Início</a>
+      <a href="../home/home.html#cursos">Cursos</a>
+      <a href="quiz.teste.html" class="active" aria-current="page">Quiz</a>
+      <a href="../home/profile.html" data-member hidden>Perfil</a>
+      <button type="button" data-logout hidden>Sair</button>
+    </nav>
+
+    <header class="painel-status">
+      <h1>DEV ACADEMY</h1>
+      <div class="pontuacao-container">
+        <span id="pontuacao">Pontos: 0</span>
+        <span id="progresso"></span>
+      </div>
+    </header>
+    <section class="vidro vidro-quiz" aria-labelledby="texto-pergunta">
+      <span class="etiqueta" id="track-title">ESCOLHA SUA TRILHA</span>
+      <nav id="lesson-steps" class="lesson-steps" aria-label="O que você quer fazer?" hidden>
+        <button type="button" data-step="lesson" aria-pressed="false">1. Aula</button>
+        <button type="button" data-step="quiz" aria-pressed="false">2. Exercícios</button>
+        <button type="button" data-step="result" aria-pressed="false">3. Resultado</button>
+        <button type="button" data-step="code" aria-pressed="false">4. Codar</button>
+      </nav>
+      <div class="track-progress"><div class="progress-caption"><span id="progress-label">Seu progresso</span><span id="track-percent">—</span></div><progress id="track-bar" max="100" value="0" aria-label="Progresso da trilha"></progress><p id="track-detail" role="status" aria-live="polite"></p></div>
+      <h2 id="texto-pergunta" tabindex="-1">Carregando desafio...</h2>
+      <p id="question-state" class="question-state" hidden></p>
+      <div id="lesson-content" class="lesson-content" hidden></div>
+      <section id="code-content" class="code-content" aria-labelledby="code-title" hidden>
+        <h3 id="code-title">Pratique o que aprendeu</h3>
+        <p id="code-challenge"></p>
+        <p id="code-instructions"></p>
+        <label for="code-editor">Seu código</label>
+        <textarea id="code-editor" rows="12" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="test-code" type="button" class="btn-alternativa">Testar meu código</button>
+        <div id="code-result" class="code-result" role="status" aria-live="polite" hidden></div>
+        <div id="code-preview-container" class="code-preview-container" hidden>
+          <h4>Prévia segura do HTML</h4>
+          <iframe id="code-preview" title="Prévia do código HTML" sandbox="" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="code-note">O HTML é exibido em uma prévia isolada. Consultas SQL são verificadas pelo desafio, sem execução em um banco de dados.</p>
+      </section>
+      <div id="caixa-alternativas"></div>
+      <div id="explicacao" class="explicacao" hidden>
+        <h3>Entenda a resposta</h3>
+        <p id="texto-explicacao"></p>
+      </div>
+      <section id="answer-review" class="answer-review" aria-labelledby="answer-review-title" hidden>
+        <h3 id="answer-review-title">Revisar respostas</h3>
+        <div class="answer-review-filters" role="group" aria-label="Filtrar questões">
+          <button id="review-wrong" type="button" aria-pressed="false">Ver somente as erradas</button>
+          <button id="review-all" type="button" aria-pressed="true">Ver todas as questões</button>
+        </div>
+        <div id="answer-review-list" class="answer-review-list"></div>
+      </section>
+      <button id="proxima-pergunta" type="button" class="btn-alternativa" hidden>Próxima pergunta</button>
+      <button id="review-lesson" type="button" class="lesson-return" hidden>Consultar a aula</button>
+    </section>
+    <div class="robo robo-quiz">
+      <img id="imagem-robo" alt="Robô Dev Academy" hidden>
+      <span id="robo-reserva" role="img" aria-label="Robô Dev Academy">🤖</span>
+      <div id="fala-robo" role="status" aria-live="polite">Vamos lá! Escolha a resposta correta.</div>
+    </div>
+    <p class="rodape"><a href="../home/home.html#cursos">← Escolher outra trilha</a></p>
+    <p class="rodape">Aprenda uma pergunta de cada vez. Cada acerto vale 10 pontos.</p>
+    <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+  </main>
+
+  <script src="quiz.teste.js" defer></script>
+</body>
+</html>

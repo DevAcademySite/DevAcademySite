@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-protected>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulte e atualize seus dados da conta DevAcademy.">
+    <title>Meu perfil | DevAcademy</title>
+    <link rel="icon" type="image/png" href="../telas%20dos%20cursos/Rob%C3%B4%20Azul%20Claro%20Edi%C3%A7%C3%A3o.png">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        html[data-protected] body {
+            visibility: hidden;
+        }
+    </style>
+    <script src="auth.js" defer></script>
+    <script src="profile.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="navbar">
+        <a class="logo-container" href="home.html" aria-label="DevAcademy — início">
+            <img src="../telas%20dos%20cursos/Rob%C3%B4%20Azul%20Claro%20Edi%C3%A7%C3%A3o.png" alt="" class="logo-img">
+            <span class="logo-text">Dev<span>Academy</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Navegação principal">
+            <a href="home.html#home">Início</a>
+            <a href="home.html#cursos">Trilhas</a>
+            <a href="profile.html" class="active" aria-current="page">Meu perfil</a>
+            <button type="button" data-logout>Sair</button>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section id="perfil" class="profile-section" aria-labelledby="profile-title">
+            <p class="eyebrow">SUA CONTA</p>
+            <h1 id="profile-title" class="section-title">Meu perfil</h1>
+            <p class="section-subtitle">Acompanhe seu progresso, conquistas e mantenha seus dados atualizados.</p>
+
+            <div class="profile-stack">
+                <div class="profile-panel profile-hero">
+                    <div id="profile-avatar-preview" class="profile-avatar-preview" aria-hidden="true"></div>
+                    <div class="profile-hero-info">
+                        <h2 id="profile-hero-name">Estudante</h2>
+                        <p id="profile-hero-email" class="profile-hero-email"></p>
+                        <div class="profile-badges">
+                            <span id="profile-hero-track" class="profile-pill">Trilha não definida</span>
+                            <span id="profile-hero-level" class="profile-pill">Nível não informado</span>
+                            <span id="profile-hero-achievements" class="profile-pill accent">0 de 8 conquistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="profile-panel" aria-labelledby="profile-progress-title">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="profile-progress-title">Progresso nas trilhas</h2>
+                            <p class="panel-subtitle">Resumo atualizado das suas aulas, práticas no editor e quizzes.
+                            </p>
+                        </div>
+                    </div>
+                    <div id="profile-progress-grid" class="profile-progress-grid">
+                        <article class="progress-card" data-course-track="web">
+                            <div class="progress-card-top">
+                                <span class="course-symbol web-symbol" aria-hidden="true">&lt;/&gt;</span>
+                                <div>
+                                    <h3>Desenvolvimento Web</h3>
+                                    <p class="progress-card-sub">HTML5 · Módulo 1 ao 6</p>
+                                </div>
+                                <strong class="progress-percent" data-course-percent>0%</strong>
+                            </div>
+                            <progress max="100" value="0" aria-label="Progresso em Desenvolvimento Web"></progress>
+                            <p class="progress-summary" data-course-summary>Carregando progresso...</p>
+                            <ul class="progress-checklist" data-course-checklist></ul>
+                            <a class="course-link" href="../telas%20dos%20cursos/curso-html.html">Abrir curso Web <span
+                                    aria-hidden="true">↗</span></a>
+                        </article>
+
+                        <article class="progress-card" data-course-track="backend">
+                            <div class="progress-card-top">
+                                <span class="course-symbol backend-symbol" aria-hidden="true">SQL</span>
+                                <div>
+                                    <h3>Desenvolvimento Backend</h3>
+                                    <p class="progress-card-sub">Banco de Dados &amp; SQL · Módulo 1 e 2</p>
+                                </div>
+                                <strong class="progress-percent" data-course-percent>0%</strong>
+                            </div>
+                            <progress max="100" value="0" aria-label="Progresso em Desenvolvimento Backend"></progress>
+                            <p class="progress-summary" data-course-summary>Carregando progresso...</p>
+                            <ul class="progress-checklist" data-course-checklist></ul>
+                            <a class="course-link" href="../telas%20dos%20cursos/curso-backend.html">Abrir curso Backend
+                                <span aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="profile-panel" aria-labelledby="profile-achievements-title">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="profile-achievements-title">Conquistas</h2>
+                            <p class="panel-subtitle">Desbloqueie selos conforme avança nos materiais, práticas e
+                                quizzes.</p>
+                        </div>
+                        <span id="achievements-counter" class="section-count">0 de 8</span>
+                    </div>
+                    <div id="achievements-grid" class="achievements-grid"></div>
+                </section>
+
+                <section class="profile-panel account-panel" aria-labelledby="account-panel-title">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="account-panel-title">Dados da conta</h2>
+                            <p class="panel-subtitle">Personalize avatar, dados pessoais, trilha e senha.</p>
+                        </div>
+                    </div>
+
+                    <form id="profile-form" class="profile-form">
+                        <fieldset class="avatar-fieldset">
+                            <legend>Avatar</legend>
+                            <div id="avatar-picker" class="avatar-picker" role="radiogroup"
+                                aria-label="Escolha seu avatar"></div>
+                        </fieldset>
+
+                        <div class="profile-fields">
+                            <div class="profile-field">
+                                <label for="profile-name">Nome</label>
+                                <input type="text" id="profile-name" name="name" autocomplete="name" minlength="2"
+                                    maxlength="80" required>
+                            </div>
+                            <div class="profile-field">
+                                <label for="profile-email">E-mail</label>
+                                <input type="email" id="profile-email" name="email" autocomplete="email" readonly
+                                    aria-describedby="email-info">
+                            </div>
+                            <div class="profile-field">
+                                <label for="profile-cpf">CPF</label>
+                                <input type="text" id="profile-cpf" name="cpf" inputmode="numeric" maxlength="14"
+                                    placeholder="000.000.000-00" aria-describedby="cpf-info">
+                                <p id="cpf-info" class="field-hint">Opcional · 11 dígitos válidos.</p>
+                            </div>
+                            <div class="profile-field">
+                                <label for="profile-birth-date">Data de nascimento</label>
+                                <input type="date" id="profile-birth-date" name="birth_date" autocomplete="bday"
+                                    aria-describedby="birth-date-info">
+                                <p id="birth-date-info" class="field-hint">Informada uma vez; não pode ser alterada
+                                    depois.</p>
+                            </div>
+                            <div class="profile-field">
+                                <label for="profile-track">Trilha de interesse</label>
+                                <select id="profile-track" name="track">
+                                    <option value="">Selecione uma trilha</option>
+                                    <option value="Desenvolvimento Web">Desenvolvimento Web</option>
+                                    <option value="Desenvolvimento Backend">Desenvolvimento Backend</option>
+                                    <option value="Full Stack">Full Stack</option>
+                                </select>
+                            </div>
+                            <div class="profile-field">
+                                <label for="profile-level">Nível atual</label>
+                                <select id="profile-level" name="experience_level">
+                                    <option value="">Selecione seu nível</option>
+                                    <option value="Iniciante do zero">Iniciante do zero</option>
+                                    <option value="Já conheço o básico">Já conheço o básico</option>
+                                    <option value="Intermediário">Intermediário</option>
+                                    <option value="Avançado">Avançado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p id="email-info">O e-mail identifica sua conta e não pode ser alterado.</p>
+                        <button class="profile-save" type="submit">Salvar alterações</button>
+                        <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <div class="account-divider" role="separator"></div>
+
+                    <form id="password-form" class="profile-form password-subsection">
+                        <div class="subsection-header">
+                            <h3>Alterar senha</h3>
+                            <p class="panel-subtitle">Mínimo de 8 caracteres.</p>
+                        </div>
+                        <div class="profile-fields password-fields">
+                            <div class="profile-field">
+                                <label for="current-password">Senha atual</label>
+                                <input type="password" id="current-password" name="current_password"
+                                    autocomplete="current-password" required>
+                            </div>
+                            <div class="profile-field">
+                                <label for="new-password">Nova senha</label>
+                                <input type="password" id="new-password" name="new_password" autocomplete="new-password"
+                                    minlength="8" maxlength="128" required>
+                            </div>
+                            <div class="profile-field">
+                                <label for="confirm-password">Confirmar nova senha</label>
+                                <input type="password" id="confirm-password" name="confirm_password"
+                                    autocomplete="new-password" minlength="8" maxlength="128" required>
+                            </div>
+                        </div>
+                        <button class="profile-save secondary" type="submit">Atualizar senha</button>
+                        <p id="password-status" class="profile-status" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="section-shell footer-inner">
+            <p><strong>DevAcademy</strong><span>Aprenda. Pratique. Evolua.</span></p>
+            <p>Um passo de cada vez, no seu ritmo.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
