@@ -58,6 +58,8 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
 }
 /* >>> IMAGEM DA LOGO (HTML: <img class="logo-img">)
    O robozinho pequeno da navbar. 40px de largura; a altura se ajusta sozinha (auto). */
