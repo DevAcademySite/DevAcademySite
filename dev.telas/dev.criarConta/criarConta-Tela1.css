@@ -47,7 +47,8 @@ body {
     position: relative;
 
     width: 400px; /*LARGURA do vidro*/
-    height: 515px; /*ALTURA do vidro*/
+    min-height: 515px; /*ALTURA mínima do vidro*/
+    height: auto;
     /*se o seu código tiver configurações de RESPONSIVIDADE*/
     /*após fazer QUALQUER ALTERAÇÃO nos seletores, seja de largura, altura, etc*/
     /*ALTERAR AS CONFIGURAÇÕES DE RESPONSIVIDADE*/
@@ -218,7 +219,7 @@ button { /*configs de TODOS os botões JUNTOS*/
     background-color: rgba(0, 0, 131, 0.493); /*cor de FUNDO do botão*/
     border: 1px solid rgba(3, 3, 173, 0.671); /*cria a borda fina, contínua e azul*/
 
-    margin-top: 60px; /*distância de cima do botão*/
+    margin-top: 24px; /*distância de cima do botão*/
     height: 40px; /*altura do botão, define a altura da caixa do elemento*/
     width: 300px; /*largura do botão*/
 

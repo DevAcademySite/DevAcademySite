@@ -1,8 +1,21 @@
 const formCadastro = document.getElementById('form-criar-conta');
 const mensagemCadastro = document.getElementById('mensagem-cadastro');
+const senhaCadastro = formCadastro.elements.senha;
+const confirmarSenhaCadastro = formCadastro.elements.confirmarSenha;
+
+function validarConfirmacaoSenha() {
+  const divergente = Boolean(confirmarSenhaCadastro.value && confirmarSenhaCadastro.value !== senhaCadastro.value);
+  confirmarSenhaCadastro.setCustomValidity(divergente ? 'As senhas não coincidem.' : '');
+}
+
+senhaCadastro.addEventListener('input', validarConfirmacaoSenha);
+confirmarSenhaCadastro.addEventListener('input', validarConfirmacaoSenha);
 
 formCadastro.addEventListener('submit', async event => {
   event.preventDefault();
+  validarConfirmacaoSenha();
+  if (!formCadastro.reportValidity()) return;
+
   const botao = formCadastro.querySelector('[type="submit"]');
   botao.disabled = true;
   mensagemCadastro.hidden = false;
@@ -12,7 +25,8 @@ formCadastro.addEventListener('submit', async event => {
     const {recovery} = await window.DevAcademy.api('/api/register', {
       name: formCadastro.elements.nome.value,
       email: formCadastro.elements.email.value,
-      password: formCadastro.elements.senha.value
+      password: senhaCadastro.value,
+      password_confirmation: confirmarSenhaCadastro.value
     });
     mensagemCadastro.textContent = 'Conta criada. Guarde este código de recuperação em um local seguro: ' + recovery;
     formCadastro.reset();
