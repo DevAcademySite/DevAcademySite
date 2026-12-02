@@ -410,10 +410,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('X-Frame-Options', 'SAMEORIGIN')
         self.send_header('Referrer-Policy', 'same-origin')
+        origin = self.headers.get('Origin', '')
+        if origin and (origin.endswith('.vercel.app') or origin.endswith('.onrender.com') or '127.0.0.1' in origin or 'localhost' in origin):
+            self.send_header('Access-Control-Allow-Origin', origin)
+            self.send_header('Access-Control-Allow-Credentials', 'true')
         if cookie: self.send_header('Set-Cookie', cookie)
         if location: self.send_header('Location', location)
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        origin = self.headers.get('Origin', '')
+        if origin and (origin.endswith('.vercel.app') or origin.endswith('.onrender.com') or '127.0.0.1' in origin or 'localhost' in origin):
+            self.send_header('Access-Control-Allow-Origin', origin)
+            self.send_header('Access-Control-Allow-Credentials', 'true')
+            self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.end_headers()
 
     def user(self):
         cookie = SimpleCookie()
@@ -425,35 +439,49 @@ class Handler(BaseHTTPRequestHandler):
             return db.execute('SELECT users.* FROM users JOIN sessions ON users.id=sessions.user_id WHERE token=? AND expires>?', (digest(token.value), time.time())).fetchone()
 
     def allowed_host(self):
-        host = self.headers.get('Host', '').lower()
-        allowed = {'127.0.0.1:8001', 'localhost:8001'}
+        host = (self.headers.get('Host') or '').split(':', 1)[0].strip().lower()
+        allowed = {'127.0.0.1', 'localhost'}
         allowed.update(
-            value.lower()
+            urlsplit(value if '://' in value else f'https://{value}').hostname.lower()
             for value in (
                 os.environ.get('VERCEL_URL', ''),
-                os.environ.get('VERCEL_PROJECT_PRODUCTION_URL', '')
+                os.environ.get('VERCEL_PROJECT_PRODUCTION_URL', ''),
+                os.environ.get('RENDER_EXTERNAL_HOSTNAME', ''),
+                os.environ.get('RENDER_EXTERNAL_URL', '')
             )
-            if value
+            if value and urlsplit(value if '://' in value else f'https://{value}').hostname
         )
         allowed.update(
-            value.strip().lower()
-            for value in os.environ.get('DEVACADEMY_ALLOWED_HOSTS', '').split(',')
-            if value.strip()
+            item.strip().lower()
+            for item in os.environ.get('DEVACADEMY_ALLOWED_HOSTS', '').split(',')
+            if item.strip()
         )
+        if host.endswith('.onrender.com') or host.endswith('.vercel.app'):
+            return True
         return host in allowed
 
     def allowed_origin(self):
-        host = self.headers.get('Host', '').lower()
-        origin = urlsplit(self.headers.get('Origin', ''))
-        if origin.netloc.lower() != host:
+        origin_header = (self.headers.get('Origin') or '').strip()
+        if not origin_header:
+            return True
+        origin = urlsplit(origin_header)
+        origin_host = (origin.hostname or '').lower()
+        request_host = (self.headers.get('Host') or '').split(':', 1)[0].strip().lower()
+        if not origin_host:
             return False
-        if host in ('127.0.0.1:8001', 'localhost:8001'):
+        if origin_host == request_host:
+            return True
+        if origin_host.endswith('.vercel.app') or origin_host.endswith('.onrender.com'):
+            return origin.scheme == 'https'
+        if origin_host in ('127.0.0.1', 'localhost'):
             return origin.scheme == 'http'
-        return origin.scheme == 'https'
+        return False
 
     def session_cookie(self, token, max_age):
-        secure = '' if self.headers.get('Host', '').lower() in ('127.0.0.1:8001', 'localhost:8001') else '; Secure'
-        return f'devacademy_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={max_age}{secure}'
+        host = (self.headers.get('Host') or '').split(':', 1)[0].strip().lower()
+        if host in ('127.0.0.1', 'localhost'):
+            return f'devacademy_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={max_age}'
+        return f'devacademy_session={token}; HttpOnly; SameSite=None; Secure; Path=/; Max-Age={max_age}'
 
     def do_GET(self):
         if not self.allowed_host(): return self.reply(403, {'error':'Endereço não permitido.'})
@@ -678,7 +706,12 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     initialize()
-    print('DevAcademy: '+ORIGIN+'/dev.telas/dev.login/login.html', flush=True)
+    port = int(os.environ.get('PORT', '8001'))
+    host = '127.0.0.1' if (not os.environ.get('PORT') and not os.environ.get('RENDER')) else '0.0.0.0'
+    public_url = os.environ.get('RENDER_EXTERNAL_URL') or f'http://127.0.0.1:{port}'
+    print('DevAcademy: ' + public_url + '/dev.telas/dev.login/login.html', flush=True)
     print('Deixe este terminal aberto. Para encerrar: Ctrl+C.', flush=True)
-    try: ThreadingHTTPServer(('127.0.0.1',8001),Handler).serve_forever()
-    except KeyboardInterrupt: print('\nServidor encerrado.')
+    try:
+        ThreadingHTTPServer((host, port), Handler).serve_forever()
+    except KeyboardInterrupt:
+        print('\nServidor encerrado.')
