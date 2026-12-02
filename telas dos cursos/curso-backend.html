@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curso de SQL | DevAcademy</title>
+    <title>Curso de SQL e Banco de Dados | DevAcademy</title>
     <link rel="icon" type="image/png" href="Robô Azul Claro Edição.png">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="base-curso.css">
@@ -13,12 +13,13 @@
 <body>
     <header class="navbar" id="topo">
         <div class="logo-container">
-            <img src="Robô Azul Claro Edição.png" alt="" class="logo-img">
+            <img src="Robô Azul Claro Edição.png" alt="DevAcademy Mascot" class="logo-img">
             <span class="logo-text">Dev<span>Academy</span></span>
         </div>
         <nav class="nav-links" aria-label="Navegação principal">
             <a href="../home/home.html">Início</a>
             <a href="../home/home.html#cursos" class="active">Trilhas</a>
+            <a href="../home/profile.html">Perfil</a>
         </nav>
     </header>
 
@@ -26,9 +27,9 @@
         <div class="hero-content">
             <span class="etiqueta">Trilha Desenvolvimento Backend</span>
             <h1>Curso de <span>SQL</span></h1>
-            <p>Aprenda a consultar dados com SQL. Estude pelo PDF, responda ao quiz e pratique com o corretor de consultas.</p>
+            <p>Aprenda a consultar dados com SQL e Banco de Dados. São 6 módulos em PDF, com quiz e corretor de consultas para praticar.</p>
             <div class="hero-actions">
-                <a href="#os-modulos" class="btn-curso">Ver o módulo <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#os-modulos" class="btn-curso">Ver os módulos <i class="fa-solid fa-arrow-right"></i></a>
                 <a href="#quiz" class="btn-secondary">Ir para o Quiz</a>
                 <a href="#editor-codigo" class="btn-secondary">Abrir corretor</a>
             </div>
@@ -49,15 +50,60 @@
     </section>
 
     <section id="os-modulos" class="resumo-modulos">
-        <h2 class="section-title">Módulo disponível</h2>
-        <p class="section-subtitle">Do conceito à prática com SQL</p>
+        <h2 class="section-title">Os 6 módulos</h2>
+        <p class="section-subtitle">Do conceito à prática com Banco de Dados e SQL</p>
         <div class="resumo-lista">
             <button class="resumo-item" type="button" data-module-select="1" aria-pressed="true">
                 <span class="resumo-numero">1</span>
                 <div>
-                    <h3>SQL: primeira consulta</h3>
-                    <p>SELECT, colunas e tabelas</p>
-                    <span class="module-progress-status" id="pdf-module-status">PDF não aberto</span>
+                    <h3>Fundamentos de Banco de Dados</h3>
+                    <p>SGBD, tabelas, registros, PK, FK e SQL básico</p>
+                    <span class="module-progress-status" data-module-progress-status="1">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="2" aria-pressed="false">
+                <span class="resumo-numero">2</span>
+                <div>
+                    <h3>Filtros e Ordenação</h3>
+                    <p>AND, OR, NOT, IN, BETWEEN, LIKE, NULL e ORDER BY</p>
+                    <span class="module-progress-status" data-module-progress-status="2">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="3" aria-pressed="false">
+                <span class="resumo-numero">3</span>
+                <div>
+                    <h3>Modelagem e Restrições</h3>
+                    <p>DER, cardinalidade, constraints, ALTER e DROP</p>
+                    <span class="module-progress-status" data-module-progress-status="3">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="4" aria-pressed="false">
+                <span class="resumo-numero">4</span>
+                <div>
+                    <h3>Agregação e GROUP BY</h3>
+                    <p>COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING</p>
+                    <span class="module-progress-status" data-module-progress-status="4">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="5" aria-pressed="false">
+                <span class="resumo-numero">5</span>
+                <div>
+                    <h3>Juntando Tabelas com JOIN</h3>
+                    <p>INNER JOIN, LEFT JOIN, apelidos e consultas combinadas</p>
+                    <span class="module-progress-status" data-module-progress-status="5">PDF não aberto</span>
+                </div>
+            </button>
+
+            <button class="resumo-item" type="button" data-module-select="6" aria-pressed="false">
+                <span class="resumo-numero">6</span>
+                <div>
+                    <h3>Segurança, Boas Práticas e Projeto</h3>
+                    <p>Subconsultas, SQL Injection, LGPD e projeto prático</p>
+                    <span class="module-progress-status" data-module-progress-status="6">PDF não aberto</span>
                 </div>
             </button>
         </div>
@@ -65,23 +111,24 @@
 
     <section class="modulo-material">
         <div class="pdf-toolbar">
-            <h2 class="section-title" id="pdf-title">Módulo 1 · SQL: primeira consulta</h2>
+            <h2 class="section-title" id="pdf-title">Módulo 1 · Fundamentos de Banco de Dados</h2>
             <div class="pdf-controls">
-                <a class="btn-curso" id="pdf-download" href="modulo-sql.pdf" download>Baixar PDF</a>
+                <button class="btn-secondary btn-secundario-curso" id="pdf-previous" type="button" disabled>Anterior</button>
+                <a class="btn-curso" id="pdf-download" href="Modulo_1_Banco_de_Dados_DevAcademy_Enxuto.pdf" download>Baixar PDF</a>
+                <button class="btn-secondary btn-secundario-curso" id="pdf-next" type="button">Próximo</button>
             </div>
         </div>
         <section class="course-progress" aria-labelledby="course-progress-title">
             <h3 id="course-progress-title">Seu progresso no curso</h3>
             <p id="course-progress-summary" role="status" aria-live="polite">Carregando progresso...</p>
-            <progress id="course-progress-bar" max="3" value="0" aria-label="Progresso geral do curso"></progress>
+            <progress id="course-progress-bar" max="8" value="0" aria-label="Progresso geral do curso"></progress>
             <div class="course-progress-details">
-                <span>PDF: <strong id="pdf-progress-status">Não aberto</strong></span>
-                <span>Quiz: <strong id="quiz-progress-status">0 de 1 acertos</strong></span>
+                <span>Quiz: <strong id="quiz-progress-status">0 de 10 acertos</strong></span>
                 <span>Corretor: <strong id="editor-progress-status">Não concluído</strong></span>
             </div>
             <p id="course-progress-error" class="course-progress-error" role="alert" hidden></p>
         </section>
-        <iframe class="pdf-iframe" id="module-pdf" src="modulo-sql.pdf#view=FitH" title="Módulo 1: SQL: primeira consulta"></iframe>
+        <iframe class="pdf-iframe" id="module-pdf" src="Modulo_1_Banco_de_Dados_DevAcademy_Enxuto.pdf#view=FitH" title="Módulo 1: Fundamentos de Banco de Dados"></iframe>
     </section>
 
     <section id="quiz" class="curso-ferramenta">
