@@ -13,20 +13,19 @@ Quiz de conhecimentos: perguntas interativas para fixar o conteúdo aprendido e 
 Grupo Dev Academy
 
 
-Bruno Oliveira | 01886204 <br>
 
-Camila Cristina | 01879188 <br>
+Bruno Oliveira de Araújo | 01886204 <br>
 
-Camila Fernandes | 01885994 <br> 
+Camila Cristina Freitas da Silva | 01879188 <br>
 
-Gabriel Vereda | 01894185 <br>
+Camila Fernandes Nogueira da Silva | 01885994 <br> 
 
-Matheus Eduardo | 01945826 <br>
+Gabriel Vereda do Nascimento | 01894185 <br>
 
-Thaylane Lua Barros | 01931388 <br>
+Matheus Eduardo Gomes da Silva | 01945826 <br>
 
-Vanessa Marcela | 01890732 <br>
+Thaylany Lua Barros Cardoso | 01931388 <br>
 
-Willian Henrique | 01912553 <br>
+Vanessa Marcela do Nascimento Moreira | 01890732 <br>
 
-
+Willian Henrique Conceição da Silva | 01912553 <br>
